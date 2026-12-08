@@ -32,7 +32,7 @@ const STATES = [
     run: async (page) => {
       const link = page.locator('#pageContent .topic .title a').first();
       await center(link);
-      await link.hover();
+      await hover(link, link);
     },
   },
   {
@@ -41,7 +41,7 @@ const STATES = [
     run: async (page) => {
       const row = page.locator('table.problems tr').nth(4);
       await center(row);
-      await row.locator('td').nth(1).hover();
+      await hover(row.locator('td').nth(1), row);
     },
   },
   {
@@ -92,6 +92,18 @@ const setMode = async (mode) => {
 async function center(locator) {
   await locator.waitFor({ timeout: 15_000 });
   await locator.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+}
+
+// Hovers `target` until `check` matches :hover. A hover sent while the page
+// is still reflowing can land on the wrong spot and leave no hover state.
+async function hover(target, check) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    await target.hover();
+    await page.waitForTimeout(150);
+    if (await check.evaluate((el) => el.matches(':hover'))) return;
+    await page.mouse.move(1, 1);
+  }
+  throw new Error('hover state did not stick');
 }
 
 async function settle() {

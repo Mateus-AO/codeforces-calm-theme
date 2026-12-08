@@ -18,7 +18,7 @@ The extension is plain JavaScript and CSS with no build step. The source is in [
 - `extension/content.js` runs at `document_start` and sets the `data-cf-theme` attribute. It reads a copy of the mode from the page's `localStorage` first, so the first paint already has the right colors. Then it reads `storage.sync` and listens to `storage.onChanged` for live switching.
 - `extension/api.js` is the `browser`/`chrome` shim.
 - The theme never uses `filter: invert()` or `hue-rotate`, and it does not compute colors at run time.
-- Dark mode replaces the header logo with the official dark logo from the Codeforces lite mirror, bundled as `extension/img/logo-dark.png`. The content script passes its extension URL to the stylesheet as the `--cf-logo-dark` variable, because the URL differs per browser and install.
+- Dark mode replaces the header logo with the official dark logo from the Codeforces lite mirror, bundled as `extension/img/logo-dark.png`. The content script passes its extension URL to the stylesheet as the `--cf-logo-dark` variable, because the URL differs per browser and install. `scripts/make-logo.mjs` rebuilds that file from the lite mirror's original (`scripts/assets/logo-dark-lite-mirror.png`): it makes the three bars opaque in their original colors and lightens "FORCES" so it reads on the dark header. Run `node scripts/make-logo.mjs` after you change it.
 
 ## Load the extension in Chromium, Chrome, or Brave
 

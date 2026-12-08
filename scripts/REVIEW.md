@@ -6,7 +6,8 @@ You are an independent, strict reviewer of a browser extension that re-themes Co
 
 - Two themed modes. **Dark** is a calm dark palette, not pure black. **Soft light** is a warm paper look (background near `#f3efe6`, cards slightly darker, text near `#2a2a2a`, soft borders) that must feel clearly easier on the eyes than the original white site, while staying a light theme.
 - Every page looks like one consistent design. No hard-to-read text anywhere.
-- Rated handles keep the original Codeforces rating colors exactly (red, orange, violet, blue, cyan, green, gray, and legendary grandmaster with a black first letter). In Dark mode only, every rated handle has a thin 1px white outline.
+- Rated handles keep the original Codeforces rating colors exactly (red, orange, violet, blue, cyan, green, gray, and legendary grandmaster with a black first letter). In Dark mode only, every rated handle has a thin 1px white outline. The outline is faint on colors that already read on the dark card (red, orange, yellow, cyan), medium on green and gray, and solid on blue and violet. Black text (unrated and admin handles, the legendary first letter) keeps its black on a dim light chip, so it reads as dark on light.
+- The Dark header logo is Codeforces' own dark-mode logo, taken from the lite mirror, not a filtered copy of the light one.
 - Verdict colors (Accepted green, Wrong answer blue or red, pending gray) stay recognizable.
 - Images are never inverted. In Dark mode, transparent images sit on a light card and are dimmed slightly.
 - Every state is themed: hover, focus, visited, disabled, selected or hovered rows, inputs, dropdowns, tooltips, tabs, pagination, standings accepted and rejected cells, syntax-highlighted code, the rating graph, and the activity heatmap.

@@ -73,3 +73,46 @@ Iteration 2 failed. Only reviewer B (Sonnet) scored it, because every reviewer A
 ### Tooling
 
 - `scripts/audit.mjs` reads `-webkit-text-fill-color`, which the theme uses to beat inline `color: black !important`. Before this, it reported the blog header link as black on dark even though it shows in the text color. It also skips `.user-4000` handles like the other rating colors.
+
+## Iteration 4
+
+Iteration 3 failed on readability (8.24) and fidelity (8.99). Cohesion, comfort, and coverage passed. All 16 shots below 7 on readability were Dark, and the comments on them name black handles first: with a white rim, black text reads as hollow white letters. A brighter or wider rim cannot fix that, because the rim is what the eye reads. So black text now gets a light backing instead.
+
+### Readability
+
+| Fix | Comment it addresses |
+|---|---|
+| In Dark, black handles (unrated, admin, 4000+) and the legendary first letter sit on a dim light chip (`#aab2be`, about 9:1 for black). The text stays black. Soft light has no chip. | A-1 `home-dark-top.png`: "the handle is #000000 fill on the #1B1E23 page and can be read only through its gray-white halo ... it looks like hollow outlined letters." |
+| The Dark outline has three strengths. Red, orange, yellow, and cyan get a faint rim (20% white), so they stop looking fuzzy. Green and gray get 45%. Blue and violet get a solid 1.5px rim. | A-1 `home-dark-top.png`: "the halo around the red #FF0000 handles ... makes them fuzzy at 1x." |
+| Sample test data uses the code color (the site's dark red, `#f2a58f` in Dark and `#7a2618` in Soft light) instead of the plain text color. | A-4 `problem-dark-top.png` and `problem-soft-top.png`: "Sample test data ... loses the original dark red (#880000 on #EFEFEF)." |
+| Dark code comments and preprocessor lines are terracotta (`#cf9c7e`), so they stand apart from plain code. | A-3 `submission-dark-top.png`: "the '#include' and '#define' lines use #9ba4af, barely distinct from plain code text #bdc1c7." |
+| The Soft light even sample line is lighter (4.5% text mix, was 9%). | A-3 `imgproblem-soft-scrolled.png`: "the last visible line '100 100' sits on a darker tan band (#d4cdbd)." |
+| Input borders are stronger in both palettes (`#6c7789` in Dark, `#9e927a` in Soft light), about 3:1 against the card. | B-4 `enter-dark-top.png`: "Form fields are near-black with thin borders; slightly low edge contrast." B-3 `register-soft-top.png`: "Input borders are faint against the card." |
+| The floating new-comments navigator on blogs is drawn on the raised color at 85% opacity. The site draws it white on gray at 20% opacity. | B-2 `blog-dark-scrolled.png`: "The faint 1/2/down nav box at the right edge is nearly invisible." |
+
+### Fidelity
+
+| Fix | Comment it addresses |
+|---|---|
+| The Dark logo is rebuilt from the lite mirror's own dark logo by `scripts/make-logo.mjs`. The bars keep their original colors at full opacity, and "FORCES" is a lighter brand blue. The brightness filter is gone. | A-4 `problem-dark-top.png`: "the yellow bar turns muddy olive (#FAD263 becomes #A6A85F at 131,40)." A-3 `imgproblem-dark-top.png`: "the 'FORCES' word is #4a649f on the #1b1e23 page, about 2.9:1." |
+| Blog title hover uses a clearly different color (`#e3edff` in Dark, `#1a3f7a` in Soft light), plus the underline. | A-1 `home-dark-hover-link.png`: "only shifts from #9DBCF0 to #85B5F2 plus an underline. The color change is barely perceptible." |
+| The solved-count person icon in Dark is a calmer gray-blue (`brightness(1.45) saturate(0.6)`, no rim). | A-2 `problemset-dark-top.png`: "the person icons are recolored to electric blue with cyan highlights instead of the original navy." |
+| The Dark table sort arrows are lifted to light gray instead of getting a light rim. | A-2 `problemset-dark-top.png`: "the sort toggles ... render as hollow gray diamonds with a bar." |
+
+### Cohesion and coverage
+
+| Fix | Comment it addresses |
+|---|---|
+| The gym difficulty star pickers draw their own SVG stars in both palettes: an outline for empty, gold for the current value, and orange on hover. The white-backed sprite is gone. | A-2 `gyms-dark-top.png`: "the star pickers sit on two #9E9E9E gray tiles." B-2 `gyms-soft-top.png`: "The star difficulty selector is pale and nearly invisible against the card." |
+| The resource close icons (`close-10x10`) are a drawn cross in the muted color, in both palettes. | A-4 `problem-dark-scrolled.png`: "renders as a bright light-gray tile (#999999 to #D0D0D0)." A-4 `problem-soft-scrolled.png`: "nearly disappears (#DCD7CD on #EDE8DD, about 1.2:1)." |
+| The hourglass in recent actions is a drawn line icon in Dark. | A-1 `home-dark-scrolled.png`: "Small hourglass icons ... sit on tiny light-blue tiles that read as stray light squares." |
+| Placeholder avatars in Dark are dimmed like other photos (`brightness(0.62)`), not faded to 30% opacity. | A-1 `home-dark-top.png`: "avatar placeholder is dimmed to a muddy #545862 square ... a different image treatment from the light card." A-2 `blog-dark-scrolled.png`: "a mid-gray #65686D tile." |
+| The lite mirror's menu bar and Enter box use the surface color, like cards on the main site. | A-2 `mirror-dark-top.png`: "The 'CONTESTS' bar and the 'Enter' login panel have no card fill." A-2 `mirror-soft-top.png`: "use the page color #F3EFE6 instead of a slightly darker card tone." |
+| Soft light favourite stars are a warm gray (`brightness(0.84) saturate(0.3)`), not slate violet. | A-3 `groups-soft-top.png`: "Favourite stars ... are dark slate-violet on the beige rows, heavier than the light silver stars of the original." |
+| Soft light heatmap empty cells are a step darker (`#d5ccb8`). | B-1 `profile-soft-scrolled.png`: "Heatmap empty cells are close to card color so grid is faint." |
+
+### Tooling
+
+- `scripts/shoot.mjs` hovers until the element matches `:hover`, up to five tries. In iteration 3 the Dark hovered-row shot had no hover.
+- `scripts/make-logo.mjs` rebuilds `extension/img/logo-dark.png` from `scripts/assets/logo-dark-lite-mirror.png`.
+- `scripts/REVIEW.md` describes the outline tiers, the black-handle chip, and the source of the Dark logo.

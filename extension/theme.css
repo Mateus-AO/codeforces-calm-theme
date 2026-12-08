@@ -13,16 +13,17 @@ html[data-cf-theme="dark"] {
   --cf-surface: #23272e;
   --cf-raised: #2c313a;
   --cf-border: #3c434e;
-  --cf-input-border: #566070;
+  --cf-input-border: #6c7789;
   --cf-text: #d8dce2;
   --cf-muted: #aeb6c1;
   --cf-link: #85b5f2;
   --cf-visited: #b7a2ee;
   --cf-accent: #6ea0e0;
   --cf-title: #9dbcf0;
+  --cf-title-hover: #e3edff;
   --cf-code-bg: #191c21;
   --cf-code-text: #f2a58f;
-  --cf-input: #1b1e23;
+  --cf-input: #1f2329;
   --cf-ok: #5fd27a;
   --cf-wa: #9cb8ff;
   --cf-fail: #ff7f76;
@@ -43,11 +44,16 @@ html[data-cf-theme="dark"] {
   --cf-heat-2: #2a8a45;
   --cf-heat-3: #45c264;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%231b1e23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  /* A 1px white stroke painted under the fill leaves a hairline outside each
-     glyph. Colors that are already readable on the dark card get a faint
-     rim; black, blue and violet (under 2.5:1 on the card) get a strong one. */
-  --cf-handle-stroke: 1px rgb(255 255 255 / 0.5);
-  --cf-handle-stroke-strong: 1px rgb(255 255 255 / 0.9);
+  /* A white stroke painted under the fill leaves a thin rim outside each
+     glyph. Red, orange, yellow and cyan already read on the dark card and get
+     a faint rim; green and gray a medium one; blue and violet (under 2.5:1)
+     a solid one. Black letters also sit on a dim light chip (see the
+     Dark-only rules), so they read as dark-on-light, not hollow outlines. */
+  --cf-handle-stroke: 1px rgb(255 255 255 / 0.2);
+  --cf-handle-stroke-mid: 1px rgb(255 255 255 / 0.45);
+  --cf-handle-stroke-strong: 1.5px #fff;
+  --cf-star-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='none' stroke='%238a93a0' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cf-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2 2 8' stroke='%23aeb6c1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -56,16 +62,17 @@ html[data-cf-theme="soft"] {
   --cf-surface: #ede8dd;
   --cf-raised: #e5dfd1;
   --cf-border: #d2c8b4;
-  --cf-input-border: #b3a891;
+  --cf-input-border: #9e927a;
   --cf-text: #2a2a2a;
   --cf-muted: #514a40;
   --cf-link: #1f4f96;
   --cf-visited: #5b3c8a;
   --cf-accent: #3a5f96;
   --cf-title: #2f4f86;
+  --cf-title-hover: #1a3f7a;
   --cf-code-bg: #e5ddcc;
   --cf-code-text: #7a2618;
-  --cf-input: #f8f5ee;
+  --cf-input: #f6f2ea;
   --cf-ok: #136424;
   --cf-wa: #1f3ea8;
   --cf-fail: #b3261e;
@@ -78,16 +85,19 @@ html[data-cf-theme="soft"] {
   --cf-image-card: transparent;
   --cf-image-dim: none;
   --cf-image-blend: multiply;
-  --cf-icon-dim: none;
+  --cf-icon-dim: brightness(0.88) contrast(1.15);
   --cf-icon-halo: none;
   --cf-graph-dim: saturate(0.7) brightness(0.98);
-  --cf-heat-0: #dcd4c3;
+  --cf-heat-0: #d5ccb8;
   --cf-heat-1: #a9d6a6;
   --cf-heat-2: #5fb36d;
   --cf-heat-3: #2e7d3e;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23f8f5ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --cf-handle-stroke: 0 transparent;
   --cf-handle-stroke-strong: 0 transparent;
+  --cf-handle-stroke-mid: 0 transparent;
+  --cf-star-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='%23f6f2ea' stroke='%23a39780' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cf-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2 2 8' stroke='%23514a40' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -214,6 +224,8 @@ html[data-cf-theme] {
 
   /* The lite mirrors' own light/dark switch cannot override this theme. */
   header nav li.theme-toggle-item { display: none; }
+  body > header nav, .middle .form-box { background-color: var(--cf-surface); }
+  .middle .form-box .header { background-color: var(--cf-raised); }
 
   .button-up { color: var(--cf-muted) !important; }
   .bell-details {
@@ -365,10 +377,8 @@ html[data-cf-theme] {
     -webkit-text-stroke: var(--cf-handle-stroke);
     paint-order: stroke fill;
   }
-  .user-black, .user-admin, .user-4000, .user-blue, .user-violet,
-  .legendary-user-first-letter, .user-legendary::first-letter {
-    -webkit-text-stroke: var(--cf-handle-stroke-strong);
-  }
+  .user-green, .user-gray { -webkit-text-stroke: var(--cf-handle-stroke-mid); }
+  .user-blue, .user-violet, .user-legendary::first-letter { -webkit-text-stroke: var(--cf-handle-stroke-strong); }
 
   /* ---------- Forms ---------- */
 
@@ -414,7 +424,7 @@ html[data-cf-theme] {
   input[type="radio"] { border-radius: 50%; }
   input[type="checkbox"]:hover, input[type="radio"]:hover { border-color: var(--cf-accent); }
   input[type="checkbox"]:checked {
-    background-color: var(--cf-accent);
+    background-color: color-mix(in srgb, var(--cf-accent) 85%, var(--cf-surface));
     background-image: var(--cf-check);
     border-color: var(--cf-accent);
   }
@@ -479,9 +489,9 @@ html[data-cf-theme] {
   .problem-statement .sample-tests .title { background-color: var(--cf-raised); }
   .problem-statement .sample-tests pre {
     background-color: var(--cf-code-bg);
-    color: var(--cf-text);
+    color: var(--cf-code-text);
   }
-  .problem-statement .test-example-line-even { background-color: color-mix(in srgb, var(--cf-text) 9%, var(--cf-code-bg)); }
+  .problem-statement .test-example-line-even { background-color: var(--cf-sample-stripe); }
   .problem-statement .interaction-log pre, .interactionLog { color: var(--cf-text); }
   .problem-statement .interaction-log .IN, .interactionLog .IN { background-color: var(--cf-info-bg); }
   .problem-statement .interaction-log .OUT, .interactionLog .OUT { background-color: var(--cf-raised); }
@@ -543,20 +553,24 @@ html[data-cf-theme] {
   img[src*="/images/"]:not([src*="/flags"]) { mix-blend-mode: var(--cf-image-blend); }
   img[src*="/images/icons/"], img[src*="/images/blog/"],
   img[src*="/images/datatable/"], img[src*="/images/delete"] { filter: var(--cf-icon-dim); }
-  img[src*="/tablesorter-bg"], img[src*="/icons/paperclip"],
+  img[src*="/icons/paperclip"],
   img[src*="/icons/magnifier"], img[src*="/icons/control-270"] { filter: var(--cf-icon-halo); }
-  img[src*="/icons/close-10x10"], img[src*="/icons/hourglass"] { border-radius: 2px; }
+  img[src*="/icons/close-10x10"] { content: var(--cf-close-icon); filter: none; mix-blend-mode: normal; }
+  img[src*="/icons/hourglass"] { border-radius: 2px; }
   img[src*="/telegram-100x100"] { border-radius: 50%; filter: var(--cf-image-dim); }
 
-  /* Gym difficulty star pickers: a white sprite drawn as a list background. */
-  ul[id^="vote-list-"] { border-radius: 3px; mix-blend-mode: var(--cf-image-blend); }
+  /* Gym difficulty star pickers: the site draws them from a white-backed
+     sprite, so both palettes draw their own stars on the same 25px grid. */
+  ul[id^="vote-list-"] { background-image: var(--cf-star-empty) !important; }
+  li[id^="vote-current-"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='%23f2b630' stroke='%23c98a12' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+  ul[id^="vote-list-"] a.vote-item:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='%23f08a24' stroke='%23c0650f' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
 
   /* ---------- Blog entries and comments ---------- */
 
   .topic .title a, .topic .title a:visited,
   .topic .title *, .topic-edit .title { color: var(--cf-title) !important; }
   .topic .title a:hover, .topic .title a:hover * {
-    color: var(--cf-link) !important;
+    color: var(--cf-title-hover) !important;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -570,6 +584,16 @@ html[data-cf-theme] {
 
   .comments .title { color: var(--cf-title) !important; }
   .comment-table { border-color: transparent; }
+  /* Floating "new comments" navigator: the site draws it white on #888 at 20% opacity. */
+  .new-comments-box {
+    background-color: var(--cf-raised) !important;
+    border-color: var(--cf-border);
+    color: var(--cf-text);
+    opacity: 0.85;
+  }
+  .new-comments-box:hover { opacity: 1; }
+  .new-comments-box .dir { color: var(--cf-muted); }
+  .new-comments-box .dir:hover { background: var(--cf-selected) !important; color: var(--cf-text); }
   .comment-table .info, .comment-table .info .item a,
   .comment-table .reply a { color: var(--cf-muted) !important; }
   .comment-table .reply:hover a { color: var(--cf-link) !important; }
@@ -713,8 +737,9 @@ html[data-cf-theme] {
 html[data-cf-theme="dark"] {
   --cf-syn-str: #9ad48a;
   --cf-syn-kwd: #8fb6ff;
-  --cf-syn-com: #a4adb9;
+  --cf-syn-com: #cf9c7e;
   --cf-code-stripe: color-mix(in srgb, var(--cf-text) 4%, var(--cf-code-bg));
+  --cf-sample-stripe: color-mix(in srgb, var(--cf-text) 9%, var(--cf-code-bg));
   --cf-syn-typ: #e0a5f0;
   --cf-syn-lit: #6fd0c5;
   --cf-syn-pun: #d9c98a;
@@ -724,6 +749,7 @@ html[data-cf-theme="soft"] {
   --cf-syn-kwd: #1d3f9a;
   --cf-syn-com: #5e4029;
   --cf-code-stripe: color-mix(in srgb, var(--cf-text) 2.5%, var(--cf-code-bg));
+  --cf-sample-stripe: color-mix(in srgb, var(--cf-text) 4.5%, var(--cf-code-bg));
   --cf-syn-typ: #74307a;
   --cf-syn-lit: #0b5d57;
   --cf-syn-pun: #4d4419;
@@ -732,15 +758,21 @@ html[data-cf-theme="soft"] {
 /* ---------- Rules that only one palette needs ---------- */
 
 html[data-cf-theme="dark"] {
-  /* Official dark logo (white lettering), bundled with the extension. */
-  /* brightness lifts its navy "FORCES" off the dark header. */
-  #header img[src*="codeforces-logo"], header .logo-link img.logo {
-    content: var(--cf-logo-dark, normal);
-    filter: brightness(1.35);
+  /* Black handles and legendary first letters keep their black on a dim chip. */
+  .user-black, .user-admin, .user-4000, .legendary-user-first-letter {
+    background-color: #aab2be;
+    border-radius: 3px;
+    padding: 0 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
+  .legendary-user-first-letter { padding: 0 1px; margin-right: 1px; }
 
-  /* The solved-count person icon is dark navy: brighten it and add a light rim. */
-  img[src*="/icons/user.png"] { filter: brightness(1.8) drop-shadow(0 0 0.6px rgb(255 255 255 / 0.7)); }
+  /* Codeforces' own dark logo from the lite mirrors, bundled with the extension. */
+  #header img[src*="codeforces-logo"], header .logo-link img.logo { content: var(--cf-logo-dark, normal); }
+
+  /* The solved-count person icon is dark navy: lift it to a calm gray-blue. */
+  img[src*="/icons/user.png"] { filter: brightness(1.45) saturate(0.6); }
 
   /* The bell PNG is white-backed, so Dark draws the site's own icon font glyph instead. */
   .header-bell__img {
@@ -755,11 +787,14 @@ html[data-cf-theme="dark"] {
   }
   .header-bell__img-active::before { color: var(--cf-warn); }
 
-  /* Gray placeholder photos fade into the card instead of glowing. */
-  img[src*="/no-avatar."], img[src*="/no-title."] { opacity: 0.3; filter: none; }
+  /* Gray placeholder photos: a dimmed light card, like other photos. */
+  img[src*="/no-avatar."], img[src*="/no-title."] { filter: brightness(0.62); }
 
-  /* The star picker sprite has a white background: a dimmed light card. */
-  ul[id^="vote-list-"] { filter: brightness(0.62); }
+  /* The white-backed hourglass in recent actions is redrawn as a line icon. */
+  img[src*="/icons/hourglass"] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M2 1h8M2 12h8M3 1.5c0 3 3 3.5 3 5s-3 2-3 5M9 1.5c0 3-3 3.5-3 5s3 2 3 5' fill='none' stroke='%2385b5f2' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M4.3 11.3c.4-1.5 1.7-2 1.7-2s1.3.5 1.7 2z' fill='%2385b5f2'/%3E%3C/svg%3E"); filter: none; }
+
+  /* The sort arrows are near-black glyphs: lift them to a light gray. */
+  img[src*="/tablesorter-bg"] { filter: brightness(4.5) saturate(0.4); }
 }
 
 html[data-cf-theme="soft"] {
@@ -767,5 +802,8 @@ html[data-cf-theme="soft"] {
   img[src*="/actions/voteup-gray"], img[src*="/actions/votedown-gray"],
   img[src*="/actions/comment-voteup"], img[src*="/actions/comment-votedown"] { filter: brightness(0.75) sepia(0.25); }
   /* The white paper-plane submit icons and gray favourite stars fade into paper; darken them. */
-  img[src*="/icons/submit-22x22"], img[src*="/icons/star_gray"] { filter: brightness(0.78) contrast(1.2); }
+  img[src*="/icons/submit-22x22"] { filter: brightness(0.78) contrast(1.2); }
+  img[src*="/icons/star_gray"] { filter: brightness(0.84) saturate(0.3); }
+  /* The bell is drawn at 50% opacity; on paper that is too faint. */
+  .header-bell__img { opacity: 0.8; }
 }
