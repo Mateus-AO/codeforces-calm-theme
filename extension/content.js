@@ -4,6 +4,10 @@
   const CACHE_KEY = 'calmTheme.mode';
   const root = document.documentElement;
 
+  // Extension URLs differ per browser and install, so theme.css reads the
+  // bundled dark logo through a variable.
+  root.style.setProperty('--cf-logo-dark', `url("${ext.runtime.getURL('img/logo-dark.png')}")`);
+
   const apply = (value) => {
     const mode = asMode(value);
     if (mode === 'off') root.removeAttribute('data-cf-theme');

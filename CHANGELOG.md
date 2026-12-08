@@ -1,3 +1,47 @@
 # Changelog
 
-Each entry links a fix to the reviewer comment it addresses. Reviewer comments live in `screenshots/iter-NN/scores.md`.
+Each entry links a fix to the reviewer comment it addresses. Reviewer comments live in `screenshots/iter-NN/scores.md`. Reviewer ids such as `A-3` name the reviewer (A or B) and the shard.
+
+## Iteration 2
+
+Iteration 1 failed every criterion. Readability was lowest (8.13), and ten shots scored below 7 on it, nine of them Dark. The fixes below start with those.
+
+### Readability
+
+| Fix | Comment it addresses |
+|---|---|
+| The Dark handle outline is now `2px rgb(255 255 255 / 0.6)` instead of solid white. It still leaves a 1px rim outside each glyph, but gray, blue, and black handles now read in their own color. | A-3 `standings-dark-top.png`: "Black (unrated) handles ... hollow outline lettering whose counters fill in." A-1 `home-dark-scrolled.png`: "gray and black handles ... render as hollow or blurred white text." B-1: "renders as a thick blobby halo on small text." |
+| The autocomplete's selected row uses the selection tint with a 3px accent bar instead of a solid accent fill. Handle colors stay readable on it. Matched text is underlined in both modes. | A-1 `home-dark-dropdown.png` and `home-soft-dropdown.png`: "red #FF0000 on a light blue #6EA0E0 highlight (fill contrast about 1.4:1)." A-1: "Dark shows no underline." |
+| Soft light muted text is darker (`#514a40`, was `#5f584d`), and so is the pending verdict color. Small 10-11px gray text no longer renders near `#817a70`. | A-3 `groups-soft-top.png` and `register-soft-top.png`: "about 10px #817a70 ... faint." A-4 `standings-busy-soft-top.png`: "Submission times ... small and faint." A-4 `status-soft-top.png`: "'Running on test N' ... faint." |
+| Soft light table stripes are lighter (2.5% text mix, was 4%), so gray and cyan handles on striped rows lose less contrast. | A-4 `standings-busy-soft-top.png`: "lower than on the white baseline ... because the darker striped rows reduce contrast." |
+| Dark muted text is lighter (`#aeb6c1`), and the Dark wrong-answer blue is lighter (`#9cb8ff`). | B-2 `gyms-dark-scrolled.png`: "the small gray 'Enter »' links are dim." |
+| Code blocks, inputs, and the Ace editor turn off font ligatures, so `!=` and `<=` show as typed. | A-3 `submission-dark-top.png`: "The code font renders programming ligatures. ... '<=' shows as a single '⩽' glyph." |
+| Soft light punctuation in highlighted code is darker (`#4d4419`). | A-3 `submission-soft-scrolled.png`: "Parentheses and punctuation are a thin olive/khaki on the #ded6c6 stripe." |
+| Disabled form fields keep full opacity, so their muted text is not faded twice. | A-1 `ratings-soft-top.png`: "Disabled 'City: any city' select text ... is faint." |
+
+### Cohesion and comfort
+
+| Fix | Comment it addresses |
+|---|---|
+| Dark mode shows the official dark Codeforces logo (white lettering, from the lite mirror) instead of the white logo on a light card. Soft light blends the white logo background into the paper with `multiply` and no dimming filter, which removes the gray box. | A-1 `home-dark-top.png`: "Header logo sits on a light #E5E5E5 card ... a Dark-only layout shift and a bright patch." A-3 `imgproblem-soft-top.png`: "Header logo sits on a visible darker rounded box." |
+| The notification bell in Dark is the site's own FontAwesome bell glyph in the muted color. Soft light multiplies the bell PNG into the paper. | A-1 `home-dark-top.png`: "Notification bell icon at top right sits on a flat gray #6E7072 square." |
+| Dark glyph icons (solved-count person, table sort arrows, paperclip, magnifier) get a thin light rim with `drop-shadow`, so they show on dark rows without inverting. Other site icons are dimmed slightly in Dark. | A-2 `problemset-dark-top.png`: "Solved-count person icons ... dark navy (#192163) on the #2a2e35 row" and "the sort arrows ... are dark gray on #23272e and effectively invisible." |
+| In Soft light, every site UI image (`/images/...`) multiplies into the paper. This removes the white squares behind the Telegram logo, favourite stars, paper-plane submit icons, and resource close icons. | A-3 `imgproblem-soft-scrolled.png`: "Footer Telegram logo keeps pure #ffffff square corners." A-2 `problemset-soft-top.png`: "paper-plane submit icons still have pure #ffffff fills." A-3: "Sidebar material icons ... are cool light-gray boxes." |
+| The footer Telegram logo is clipped to its circle in both modes and dimmed in Dark. | A-4 `enter-dark-top.png`: "Footer Telegram logo sits on an undimmed pure #FFFFFF square ... the most eye-catching element." |
+| The gray "no photo" placeholders fade to 30% opacity in Dark and multiply into the paper in Soft light. | A-4 `settings-dark-top.png`: "The 128px avatar placeholder card (#E5E5E5) is a large bright block." A-3 `groups-soft-top.png`: "Sidebar default avatar sits on a cool near-white #f0f4f7 tile." |
+| The back-to-top arrow uses the muted text color in both modes. | B-2 `problemset-dark-scrolled.png`: "Back-to-top arrow ... is a bright white blob." A-4 `problem-soft-scrolled.png`: "Back-to-top button ... #DCE1E5 on #F3EFE6 (1.15:1)." |
+| Checkboxes and radio buttons are drawn from the palette: input background, input border, accent fill, and a check mark in the background color. | A-4 `settings-dark-top.png`: "Unchecked checkboxes ... are neutral #3B3B3B." A-4 `settings-soft-top.png`: "Unchecked checkboxes ... are pure #FFFFFF." |
+| The gym difficulty star pickers are a dimmed light card with rounded corners in Dark (`brightness(0.78)`) and multiply into the card in Soft light. | A-2 `gyms-dark-top.png`: "both star-rating pickers are pure #ffffff boxes ... two glaring white rectangles." |
+| Soft light hover and selection colors are warm tan tints instead of accent-blue mixes. This covers hovered rows, highlighted rows, the active pagination page, and the selected autocomplete row. | A-2 `problemset-soft-hover-row.png`: "uses a neutral cool gray (#d5d5d4)." A-4 `status-soft-scrolled.png`: "Active pagination page '1' sits on a cool blue-gray #C2C7CC box." A-3 `groups-soft-top.png`: "highlighted own-group row ... uses a cool blue-gray #c2c7cc." |
+| Dark hover is stronger (18% accent, was 13%) and Dark selection is 28% (was 24%). | A-1 and B-1 `home-dark-hover-link.png`: hover not visible. |
+| The rating graph is calmer: Dark `brightness(0.72) saturate(0.7)`, Soft light `saturate(0.7) brightness(0.98)`. The graph legend background is opaque. | B-1 `profile-dark-top.png`: "Rating chart bands are saturated light colors against dark card." A-1 `profile-soft-top.png`: "Rating graph keeps near-original saturated bands" and "Graph legend box behind 'tourist' is a pinkish #C2B3AB patch." |
+| Empty heatmap days are visible: Dark `#353b45`, Soft light `#dcd4c3`. | A-1 `profile-dark-scrolled.png`: "Empty heatmap cells (#2C313A) are barely distinguishable from the card." B-1 `profile-soft-scrolled.png`: "Heatmap empty cells very close to card color." |
+| Inputs, selects, and text areas use a stronger border token (Dark `#566070`, Soft light `#b3a891`). | A-3 `register-dark-top.png`: "Input borders are #383d48 on the #23272e card (1.4:1)." A-3 `register-soft-top.png`: "Input borders are #d7cebc on #ede8dd (1.3:1)." |
+| The lite mirror's own light/dark switch is hidden while a theme is on, since it cannot override the theme. | A-2 `mirror-dark-top.png`: "The mirror's own theme toggle ... still shows the sun/light state while the page is Dark." B-2: "the moon is nearly invisible." |
+| The popup's selected segment is lighter in Dark (`#4a5465`) with a 2px accent underline and bold label. Soft light unselected labels are darker (`#514a40`). | A-1 `popup-dark-top.png`: "The selected 'Dark' segment (#3A424D) is only slightly lighter than the track." B-1 `popup-dark-top.png`: "Inactive options ... are somewhat dim." A-1 `popup-soft-top.png`: "Unselected labels ... are about 4.4:1, just under AA." |
+
+### Coverage
+
+| Fix | Comment it addresses |
+|---|---|
+| Hovering a blog title link turns it to the link color and underlines it. | A-1 `home-dark-hover-link.png` and `home-soft-hover-link.png`: "No hovered link is visible." |

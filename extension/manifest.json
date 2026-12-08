@@ -32,6 +32,18 @@
       "run_at": "document_start"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": ["img/logo-dark.png"],
+      "matches": [
+        "*://codeforces.com/*",
+        "*://m1.codeforces.com/*",
+        "*://m2.codeforces.com/*",
+        "*://m3.codeforces.com/*",
+        "*://mirror.codeforces.com/*"
+      ]
+    }
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "calm-theme-codeforces@local",

@@ -18,6 +18,7 @@ The extension is plain JavaScript and CSS with no build step. The source is in [
 - `extension/content.js` runs at `document_start` and sets the `data-cf-theme` attribute. It reads a copy of the mode from the page's `localStorage` first, so the first paint already has the right colors. Then it reads `storage.sync` and listens to `storage.onChanged` for live switching.
 - `extension/api.js` is the `browser`/`chrome` shim.
 - The theme never uses `filter: invert()` or `hue-rotate`, and it does not compute colors at run time.
+- Dark mode replaces the header logo with the official dark logo from the Codeforces lite mirror, bundled as `extension/img/logo-dark.png`. The content script passes its extension URL to the stylesheet as the `--cf-logo-dark` variable, because the URL differs per browser and install.
 
 ## Load the extension in Chromium, Chrome, or Brave
 
@@ -58,7 +59,26 @@ To capture only some pages for a quick check, add their ids: `node scripts/shoot
 
 The script uses `/usr/bin/chromium` by default. Set `CHROMIUM_PATH` to use another Chromium build. Branded Google Chrome 137 and later ignores `--load-extension`, so use Chromium.
 
+`mirror.codeforces.com` did not answer from the capture machine. When it does not answer within 20 seconds, the script captures `m1.codeforces.com` instead and says so in `index.md`. See [`PAGES.md`](PAGES.md).
+
+## Check contrast before a review
+
+`scripts/audit.mjs` opens every review page in Dark and Soft light with the same profile. It lists text below WCAG contrast and boxes that stay too light for the palette. It writes JSON files and `summary.txt` to `.cache/audit/`:
+
+```sh
+node scripts/audit.mjs            # all pages
+node scripts/audit.mjs home blog  # only those page ids
+```
+
 ## Score a review
+
+Split the scored screenshots into review shards. Each shard keeps a page's Dark and Soft light shots together:
+
+```sh
+node scripts/shards.mjs screenshots/iter-01 4
+```
+
+The script writes `shards.json`. [`scripts/REVIEW.md`](scripts/REVIEW.md) is the reviewer brief: criteria, score anchors, and the JSON output format.
 
 Reviewers write one JSON file per reviewer and shard into `screenshots/iter-NN/reviews/`. Then run:
 

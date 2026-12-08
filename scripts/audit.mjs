@@ -62,6 +62,12 @@ function analyze(mode) {
     for (const layer of layers.reverse()) base = over(layer, base);
     return base;
   };
+  // Opacity on any ancestor fades the text too.
+  const opacityOf = (el) => {
+    let o = 1;
+    for (let e = el; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+    return o;
+  };
   const HANDLE = '.rated-user, .user-legendary, .user-red, .user-orange, .user-violet, .user-blue, .user-cyan, .user-green, .user-gray, .user-black, .user-admin';
   const visible = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && el.getClientRects().length > 0;
 
@@ -76,11 +82,12 @@ function analyze(mode) {
     const fg0 = parse(cs.color);
     if (!fg0) continue;
     const bg = bgOf(el);
-    const fg = over(fg0, bg);
+    const fg = over({ ...fg0, a: fg0.a * opacityOf(el) }, bg);
     const ratio = contrast(fg, bg);
     const size = parseFloat(cs.fontSize);
     const bold = parseInt(cs.fontWeight) >= 600;
-    const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+    // Text under 12px antialiases lighter than its color; reviewers call 4.4:1 there faint.
+    const need = size >= 24 || (bold && size >= 18.66) ? 3 : size < 12 ? 5.5 : 4.5;
     if (ratio >= need) continue;
     const key = sig(el);
     const prev = text.get(key);

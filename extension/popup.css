@@ -11,8 +11,8 @@
   --bg: #1d2127;
   --track: #2a3038;
   --text: #d8dce2;
-  --muted: #98a1ad;
-  --thumb: #3a424d;
+  --muted: #a3abb6;
+  --thumb: #4a5465;
   --accent: #7fb2f0;
   color-scheme: dark;
 }
@@ -20,7 +20,7 @@
   --bg: #f3efe6;
   --track: #e6e0d3;
   --text: #2a2a2a;
-  --muted: #6b655a;
+  --muted: #514a40;
   --thumb: #fbf8f2;
   --accent: #2f5f9e;
 }
@@ -68,7 +68,8 @@ label:hover { color: var(--text); }
 label:has(input:checked) {
   background: var(--thumb);
   color: var(--text);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15), inset 0 -2px var(--accent);
+  font-weight: 600;
 }
 
 label:has(input:focus-visible) {
