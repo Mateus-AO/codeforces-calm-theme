@@ -28,8 +28,8 @@ html[data-cf-theme="dark"] {
   --cf-fail: #ff7f76;
   --cf-pending: #aeb6c1;
   --cf-warn: #f0a640;
-  --cf-hover: color-mix(in srgb, var(--cf-accent) 18%, var(--cf-surface));
-  --cf-selected: color-mix(in srgb, var(--cf-accent) 28%, var(--cf-surface));
+  --cf-hover: color-mix(in srgb, var(--cf-accent) 24%, var(--cf-surface));
+  --cf-selected: color-mix(in srgb, var(--cf-accent) 24%, var(--cf-surface));
   --cf-stripe: color-mix(in srgb, var(--cf-text) 4%, var(--cf-surface));
   --cf-image-card: #e8e5de;
   --cf-image-dim: brightness(0.9);
@@ -43,10 +43,11 @@ html[data-cf-theme="dark"] {
   --cf-heat-2: #2a8a45;
   --cf-heat-3: #45c264;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%231b1e23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  /* A 2px stroke painted under the fill leaves a 1px outline outside each
-     glyph. At 60% white it stays thin enough that gray, blue and black
-     handles keep their own color instead of reading as white. */
-  --cf-handle-stroke: 2px rgb(255 255 255 / 0.6);
+  /* A 1px white stroke painted under the fill leaves a hairline outside each
+     glyph. Colors that are already readable on the dark card get a faint
+     rim; black, blue and violet (under 2.5:1 on the card) get a strong one. */
+  --cf-handle-stroke: 1px rgb(255 255 255 / 0.5);
+  --cf-handle-stroke-strong: 1px rgb(255 255 255 / 0.9);
   color-scheme: dark;
 }
 
@@ -86,6 +87,7 @@ html[data-cf-theme="soft"] {
   --cf-heat-3: #2e7d3e;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23f8f5ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --cf-handle-stroke: 0 transparent;
+  --cf-handle-stroke-strong: 0 transparent;
   color-scheme: light;
 }
 
@@ -178,6 +180,8 @@ html[data-cf-theme] {
     background-color: var(--cf-raised) !important;
   }
   [style*="#eff0f1" i] { background-color: var(--cf-code-bg) !important; }
+  /* Site scripts paint hovered table cells light blue inline. */
+  [style*="background-color: rgb(221, 238, 255)"] { background-color: var(--cf-hover) !important; }
   [style*="rgb(185, 185, 185)"], [style*="#B9B9B9" i], [style*="#aaa" i], [style*="#ccc" i],
   [style*="#888" i], [style*="#d4d4d4" i], [style*="1px solid gray" i] {
     border-color: var(--cf-border) !important;
@@ -361,6 +365,10 @@ html[data-cf-theme] {
     -webkit-text-stroke: var(--cf-handle-stroke);
     paint-order: stroke fill;
   }
+  .user-black, .user-admin, .user-4000, .user-blue, .user-violet,
+  .legendary-user-first-letter, .user-legendary::first-letter {
+    -webkit-text-stroke: var(--cf-handle-stroke-strong);
+  }
 
   /* ---------- Forms ---------- */
 
@@ -388,6 +396,7 @@ html[data-cf-theme] {
     background-color: var(--cf-raised);
     border-color: var(--cf-border);
     color: var(--cf-muted);
+    opacity: 1;
   }
   option, optgroup { background-color: var(--cf-raised); color: var(--cf-text); }
 
@@ -534,7 +543,7 @@ html[data-cf-theme] {
   img[src*="/images/"]:not([src*="/flags"]) { mix-blend-mode: var(--cf-image-blend); }
   img[src*="/images/icons/"], img[src*="/images/blog/"],
   img[src*="/images/datatable/"], img[src*="/images/delete"] { filter: var(--cf-icon-dim); }
-  img[src*="/icons/user.png"], img[src*="/tablesorter-bg"], img[src*="/icons/paperclip"],
+  img[src*="/tablesorter-bg"], img[src*="/icons/paperclip"],
   img[src*="/icons/magnifier"], img[src*="/icons/control-270"] { filter: var(--cf-icon-halo); }
   img[src*="/icons/close-10x10"], img[src*="/icons/hourglass"] { border-radius: 2px; }
   img[src*="/telegram-100x100"] { border-radius: 50%; filter: var(--cf-image-dim); }
@@ -634,7 +643,7 @@ html[data-cf-theme] {
   pre.prettyprint li { background: transparent; }
   pre.prettyprint li.L1, pre.prettyprint li.L3, pre.prettyprint li.L5,
   pre.prettyprint li.L7, pre.prettyprint li.L9 {
-    background: color-mix(in srgb, var(--cf-text) 4%, var(--cf-code-bg));
+    background: var(--cf-code-stripe);
   }
   .prettyprint .pln { color: var(--cf-text); }
   .prettyprint .str, .prettyprint .atv { color: var(--cf-syn-str); }
@@ -704,7 +713,8 @@ html[data-cf-theme] {
 html[data-cf-theme="dark"] {
   --cf-syn-str: #9ad48a;
   --cf-syn-kwd: #8fb6ff;
-  --cf-syn-com: #8f98a4;
+  --cf-syn-com: #a4adb9;
+  --cf-code-stripe: color-mix(in srgb, var(--cf-text) 4%, var(--cf-code-bg));
   --cf-syn-typ: #e0a5f0;
   --cf-syn-lit: #6fd0c5;
   --cf-syn-pun: #d9c98a;
@@ -712,7 +722,8 @@ html[data-cf-theme="dark"] {
 html[data-cf-theme="soft"] {
   --cf-syn-str: #285f1b;
   --cf-syn-kwd: #1d3f9a;
-  --cf-syn-com: #6e4d31;
+  --cf-syn-com: #5e4029;
+  --cf-code-stripe: color-mix(in srgb, var(--cf-text) 2.5%, var(--cf-code-bg));
   --cf-syn-typ: #74307a;
   --cf-syn-lit: #0b5d57;
   --cf-syn-pun: #4d4419;
@@ -722,7 +733,14 @@ html[data-cf-theme="soft"] {
 
 html[data-cf-theme="dark"] {
   /* Official dark logo (white lettering), bundled with the extension. */
-  #header img[src*="codeforces-logo"], header .logo-link img.logo { content: var(--cf-logo-dark, normal); }
+  /* brightness lifts its navy "FORCES" off the dark header. */
+  #header img[src*="codeforces-logo"], header .logo-link img.logo {
+    content: var(--cf-logo-dark, normal);
+    filter: brightness(1.35);
+  }
+
+  /* The solved-count person icon is dark navy: brighten it and add a light rim. */
+  img[src*="/icons/user.png"] { filter: brightness(1.8) drop-shadow(0 0 0.6px rgb(255 255 255 / 0.7)); }
 
   /* The bell PNG is white-backed, so Dark draws the site's own icon font glyph instead. */
   .header-bell__img {
@@ -741,11 +759,13 @@ html[data-cf-theme="dark"] {
   img[src*="/no-avatar."], img[src*="/no-title."] { opacity: 0.3; filter: none; }
 
   /* The star picker sprite has a white background: a dimmed light card. */
-  ul[id^="vote-list-"] { filter: brightness(0.78); }
+  ul[id^="vote-list-"] { filter: brightness(0.62); }
 }
 
 html[data-cf-theme="soft"] {
   /* Pale lavender vote arrows vanish on paper; darken them a step. */
   img[src*="/actions/voteup-gray"], img[src*="/actions/votedown-gray"],
   img[src*="/actions/comment-voteup"], img[src*="/actions/comment-votedown"] { filter: brightness(0.75) sepia(0.25); }
+  /* The white paper-plane submit icons and gray favourite stars fade into paper; darken them. */
+  img[src*="/icons/submit-22x22"], img[src*="/icons/star_gray"] { filter: brightness(0.78) contrast(1.2); }
 }

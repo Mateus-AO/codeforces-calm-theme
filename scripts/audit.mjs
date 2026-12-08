@@ -68,7 +68,7 @@ function analyze(mode) {
     for (let e = el; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
     return o;
   };
-  const HANDLE = '.rated-user, .user-legendary, .user-red, .user-orange, .user-violet, .user-blue, .user-cyan, .user-green, .user-gray, .user-black, .user-admin';
+  const HANDLE = '.rated-user, .user-legendary, .user-4000, .user-red, .user-orange, .user-violet, .user-blue, .user-cyan, .user-green, .user-gray, .user-black, .user-admin';
   const visible = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && el.getClientRects().length > 0;
 
   const text = new Map();
@@ -79,7 +79,8 @@ function analyze(mode) {
     const cs = getComputedStyle(el);
     // Rating colors are kept exactly by design; Dark adds an outline to them.
     if (el.closest(HANDLE)) continue;
-    const fg0 = parse(cs.color);
+    // -webkit-text-fill-color paints over color (the theme uses it to beat inline !important).
+    const fg0 = parse(cs.webkitTextFillColor) ?? parse(cs.color);
     if (!fg0) continue;
     const bg = bgOf(el);
     const fg = over({ ...fg0, a: fg0.a * opacityOf(el) }, bg);

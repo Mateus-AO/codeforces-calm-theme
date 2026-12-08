@@ -45,3 +45,31 @@ Iteration 1 failed every criterion. Readability was lowest (8.13), and ten shots
 | Fix | Comment it addresses |
 |---|---|
 | Hovering a blog title link turns it to the link color and underlines it. | A-1 `home-dark-hover-link.png` and `home-soft-hover-link.png`: "No hovered link is visible." |
+
+## Iteration 3
+
+Iteration 2 failed. Only reviewer B (Sonnet) scored it, because every reviewer A (Opus) run stopped at the account usage limit. B averaged readability 8.07, and six Dark shots scored 6. Dark readability averaged 7.5 against 8.7 for Soft light, and nearly every Dark comment named the handle outline. The fixes below start there.
+
+### Readability
+
+| Fix | Comment it addresses |
+|---|---|
+| The Dark handle outline is now a 1px stroke, so only a hairline shows outside each glyph (it was a 2px stroke, a 1px rim). Its strength depends on the rating color. Red, orange, yellow, cyan, green, and gray handles, which already read on the dark card, get a faint 50% white rim. Black, blue, and violet handles and the legendary first letter, all below 2.5:1 on the card, get a 90% white rim. | B-4 `standings-busy-dark-top.png`, `status-dark-top.png`: "the 1px white outline on rated handles ... smears the letters, and gray handles are the worst." B-2 `blog-dark-top.png`: "renders as a blurry thick stroke." B-4 `standings-busy-dark-top.png`: "Handle letterforms look distorted/bold compared with the original." |
+| Dark comment and preprocessor colors in code are lighter (`#a4adb9`). Soft light comments are darker (`#5e4029`). | B-3 `submission-dark-top.png`: "Preprocessor lines (#include, #define) are dim gray on dark." B-3 `submission-soft-scrolled.png`: "Comment lines (// ====) are light gray on tan." |
+| Disabled selects keep full opacity. Chromium's own stylesheet fades them, which overrode the iteration 2 fix. | B-1 `ratings-dark-top.png`: "Grayed 'any city' select is low contrast." B-1 `ratings-soft-top.png`: "Disabled 'any city' select text is light gray on beige." |
+| Dark hover is stronger (24% accent, was 18%). Dark selection drops to 24% (was 28%), so links on highlighted rows stay above 4.5:1. | B-2 `problemset-dark-hover-row.png`: "the hover is subtle, barely distinguishable from the zebra stripe." The audit measured the link on the highlighted "Goats of Rio" groups row at 4.33:1. |
+
+### Cohesion and comfort
+
+| Fix | Comment it addresses |
+|---|---|
+| The solved-count person icon in Dark is brightened (`brightness(1.8)`) and keeps a light rim. | B-2 `problemset-dark-top.png`: "Blue person icons in the solved-count column ... are saturated mid-blue on dark gray, noticeably low contrast." |
+| The Dark logo is brightened (`brightness(1.35)`), so its navy "FORCES" stands off the header. | B-2 `mirror-dark-top.png`: "Logo 'FORCES' wordmark is dark navy on dark gray, low contrast." |
+| The gym star pickers in Dark are dimmed further (`brightness(0.62)`). | B-2 `gyms-dark-top.png`: "Difficulty star selector boxes are bright light-gray patches on the dark sidebar." |
+| Gym table cells that the site's script tints light blue (`#ddeeff`) on hover now use the theme's hover color. | The audit found `td.state` cells at `#ddeeff` in Dark with muted text on them at 1.73:1. |
+| In Soft light, the white paper-plane submit icons and the gray favourite stars are darker. | B-2 `problemset-soft-top.png`: "Send-arrow icons in the action column are pale gray-white on pale paper ... nearly invisible" and "Star icons are muted and faint." |
+| Soft light code stripes are lighter (2.5% text mix, was 4%). | A-3 iteration 1 `submission-soft-scrolled.png`: "Parentheses and punctuation are a thin olive/khaki on the #ded6c6 stripe." |
+
+### Tooling
+
+- `scripts/audit.mjs` reads `-webkit-text-fill-color`, which the theme uses to beat inline `color: black !important`. Before this, it reported the blog header link as black on dark even though it shows in the text color. It also skips `.user-4000` handles like the other rating colors.
