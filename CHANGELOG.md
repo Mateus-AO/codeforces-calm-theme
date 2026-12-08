@@ -116,3 +116,11 @@ Iteration 3 failed on readability (8.24) and fidelity (8.99). Cohesion, comfort,
 - `scripts/shoot.mjs` hovers until the element matches `:hover`, up to five tries. In iteration 3 the Dark hovered-row shot had no hover.
 - `scripts/make-logo.mjs` rebuilds `extension/img/logo-dark.png` from `scripts/assets/logo-dark-lite-mirror.png`.
 - `scripts/REVIEW.md` describes the outline tiers, the black-handle chip, and the source of the Dark logo.
+
+### After the iteration 4 capture
+
+Not captured or reviewed. The run stopped here at the user's request.
+
+| Fix | Comment it addresses |
+|---|---|
+| The drawn hourglass and close icons have an explicit size (12x13 and 10x10 px), in the SVG and in CSS. The site's `<img>` tags have no width or height, so the SVG rendered at the default 300x150 size. | B-1 `home-dark-scrolled.png`: "a huge light-blue hourglass icon appears in the sidebar." B-3 `groups-dark-scrolled.png`: "Giant bright light-blue hourglass icon is a large glaring patch off-palette." |
