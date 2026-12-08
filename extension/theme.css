@@ -448,11 +448,10 @@ html[data-cf-theme] {
   div.ttypography tbody tr:hover th, div.ttypography tbody tr:hover td { background: var(--cf-hover); }
   div.ttypography .bordered { border-color: var(--cf-border); box-shadow: none; }
 
-  /* Content images are never inverted. In Dark they sit on a light card. */
+  /* Content images are never inverted. In Dark, transparent pixels show a
+     light card painted behind the image box; opaque images look unchanged. */
   .problem-statement img, div.ttypography img:not([src*="/flags"]), .topic .content img:not([src*="/flags"]) {
     background-color: var(--cf-image-card);
-    box-shadow: 0 0 0 4px var(--cf-image-card);
-    border-radius: 2px;
     filter: var(--cf-image-dim);
     mix-blend-mode: var(--cf-image-blend);
   }

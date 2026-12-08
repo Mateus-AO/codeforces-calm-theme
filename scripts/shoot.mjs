@@ -46,14 +46,14 @@ const STATES = [
   },
   {
     id: 'focus-input',
-    page: 'status',
+    page: 'problemset',
     run: async (page) => {
-      const input = page.locator('#sidebar input[type="text"]').first();
+      const input = page.locator('#sidebar input[name="minDifficulty"]');
       await center(input);
       await input.click();
-      await input.type('tour', { delay: 30 });
+      await input.pressSequentially('1500', { delay: 30 });
     },
-    reset: (page) => page.locator('#sidebar input[type="text"]').first().fill(''),
+    reset: (page) => page.locator('#sidebar input[name="minDifficulty"]').fill(''),
   },
   {
     id: 'dropdown',
@@ -66,9 +66,14 @@ const STATES = [
       await page.locator('.ac_results li:visible').first().waitFor({ timeout: 10_000 });
       await page.locator('.ac_results li:visible').nth(1).hover();
     },
+    // Clear with real key presses: the autocomplete plugin only notices
+    // keyboard edits, and would not reopen for the same text otherwise.
     reset: async (page) => {
       await page.keyboard.press('Escape');
-      await page.locator('#sidebar input[name="handle"], #sidebar input.handleBox').first().fill('');
+      await page.locator('#sidebar input[name="handle"], #sidebar input.handleBox').first().click();
+      await page.keyboard.press('ControlOrMeta+A');
+      await page.keyboard.press('Backspace');
+      await page.waitForTimeout(800);
     },
   },
 ];
