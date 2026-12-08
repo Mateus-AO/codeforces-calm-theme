@@ -1,0 +1,11 @@
+{
+  "name": "codeforces-calm-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shoot": "node scripts/shoot.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}
