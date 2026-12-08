@@ -51,7 +51,10 @@ const pageState = (page) =>
         document.title + ' ' + (document.body?.innerText ?? '').slice(0, 400),
       ) || !!document.querySelector('#challenge-form, #challenge-stage, .cf-turnstile, iframe[src*="challenges.cloudflare"]');
     if (challenge) return 'challenge';
-    return document.querySelector('#header') && document.querySelector('#body') ? 'real' : 'loading';
+    // Full site: #header + #body. Lite mirrors (m1/m2/m3): header .logo-link + .middle.
+    const full = document.querySelector('#header') && document.querySelector('#body');
+    const lite = document.querySelector('header .logo-link') && document.querySelector('.middle');
+    return full || lite ? 'real' : 'loading';
   }).catch(() => 'loading');
 
 export async function waitReal(page, { timeoutMs = 15 * 60_000 } = {}) {

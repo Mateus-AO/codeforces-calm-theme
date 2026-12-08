@@ -133,7 +133,8 @@ async function capturePage(pageDef) {
     await settle();
     await shoot(pageDef, mode, 'top');
     if (mode === 'off') continue;
-    if (pageDef.scroll) {
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight > innerHeight * 1.3);
+    if (pageDef.scroll && tall) {
       await page.evaluate((target) => {
         if (typeof target === 'number') return window.scrollTo(0, target);
         const el = document.querySelector(target);

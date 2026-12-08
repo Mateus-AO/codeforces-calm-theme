@@ -22,6 +22,7 @@ export const PAGES = [
   { id: 'enter', title: 'Login', url: `${CF}/enter`, auth: 'guest' },
   { id: 'register', title: 'Register', url: `${CF}/register`, auth: 'guest', scroll: 500 },
   // mirror.codeforces.com may be unreachable from some networks; then the
-  // script captures m1.codeforces.com (another official mirror) and says so.
+  // script captures m1.codeforces.com (the lite mirror, which shows its login
+  // page to logged-out visitors) and says so in index.md.
   { id: 'mirror', title: 'Mirror home', url: 'https://mirror.codeforces.com/', fallback: 'https://m1.codeforces.com/', scroll: '#pageContent .topic:nth-of-type(3)' },
 ];

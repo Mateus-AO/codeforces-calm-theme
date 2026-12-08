@@ -82,14 +82,39 @@ html[data-cf-theme] {
   --cf-warn-bg: color-mix(in srgb, var(--cf-warn) 16%, var(--cf-surface));
   --cf-info-bg: color-mix(in srgb, var(--cf-accent) 16%, var(--cf-surface));
 
-  --notice-color: var(--cf-muted);
-  --muted-color: var(--cf-muted);
-  --border-color: var(--cf-border);
-  --highlighted-blue-color: var(--cf-info-bg);
-  --highlighted-green-color: var(--cf-ok-bg);
-  --success-color: var(--cf-ok);
-  --warning-color: var(--cf-warn);
-  --error-color: var(--cf-fail);
+  /* Codeforces' own variables. !important beats the lite mirrors'
+     :root[data-theme="dark"] block, so their toggle cannot fight ours. */
+  --notice-color: var(--cf-muted) !important;
+  --muted-color: var(--cf-muted) !important;
+  --border-color: var(--cf-border) !important;
+  --highlighted-blue-color: var(--cf-info-bg) !important;
+  --highlighted-green-color: var(--cf-ok-bg) !important;
+  --success-color: var(--cf-ok) !important;
+  --warning-color: var(--cf-warn) !important;
+  --error-color: var(--cf-fail) !important;
+  --caption-color: var(--cf-title) !important;
+  --black-color: var(--cf-text) !important;
+  --datatable-color: var(--cf-raised) !important;
+  --datatable-dark-cell-color: var(--cf-stripe) !important;
+  --color-background: var(--cf-bg) !important;
+  --color-text: var(--cf-text) !important;
+  --color-muted: var(--cf-muted) !important;
+  --color-link: var(--cf-link) !important;
+  --color-link-visited: var(--cf-visited) !important;
+  --color-border: var(--cf-border) !important;
+  --color-border-strong: color-mix(in srgb, var(--cf-muted) 45%, var(--cf-border)) !important;
+  --color-caption: var(--cf-title) !important;
+  --color-input-background: var(--cf-input) !important;
+  --color-input-text: var(--cf-text) !important;
+  --color-input-placeholder: var(--cf-muted) !important;
+  --color-button-background: var(--cf-raised) !important;
+  --color-button-background-active: var(--cf-hover) !important;
+  --color-info-surface: var(--cf-info-bg) !important;
+  --color-surface-muted: var(--cf-surface) !important;
+  --color-surface-accent: var(--cf-selected) !important;
+  --color-row-alt: var(--cf-stripe) !important;
+  --color-code-surface: var(--cf-code-bg) !important;
+  --color-error: var(--cf-fail) !important;
 
   background: var(--cf-bg) !important;
   color: var(--cf-text);
@@ -160,8 +185,8 @@ html[data-cf-theme] {
   #header .lang-chooser { color: var(--cf-muted); }
   #header .lang-chooser a { color: var(--cf-link); }
 
-  /* Logo is a transparent PNG with dark lettering. */
-  #header > div:first-child img {
+  /* Logo is a transparent PNG with dark lettering (lite mirrors: header .logo). */
+  #header > div:first-child img, header .logo-link img.logo {
     background: var(--cf-image-card);
     border-radius: 6px;
     box-shadow: 0 0 0 5px var(--cf-image-card);

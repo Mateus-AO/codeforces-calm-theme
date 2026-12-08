@@ -37,4 +37,6 @@ The script also captures the toolbar popup in each mode.
 
 ## Mirror note
 
-On the capture machine, `mirror.codeforces.com` (95.163.252.67) did not accept TCP connections. `curl` timed out after 30 seconds, while `codeforces.com` and `m1.codeforces.com` answered. When the mirror does not answer within 20 seconds, the script captures `https://m1.codeforces.com/` instead, which is another official mirror that the extension also themes. The page title in `index.md` then says `(fallback: m1.codeforces.com)`.
+On the capture machine, `mirror.codeforces.com` (95.163.252.67) did not accept TCP connections. `curl` timed out after 30 seconds, while `codeforces.com` and `m1.codeforces.com` answered.
+
+When the mirror does not answer within 20 seconds, the script captures `https://m1.codeforces.com/` instead. That host is the Codeforces lite mirror, which the extension also themes. It has its own markup and its own light and dark toggle, and it sends logged-out visitors to its `/enter` page. The login session of `codeforces.com` does not carry over to it, so the fallback shot shows that login page. The page title in `index.md` then says `(fallback: m1.codeforces.com)`.
