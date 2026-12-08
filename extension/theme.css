@@ -44,14 +44,7 @@ html[data-cf-theme="dark"] {
   --cf-heat-2: #2a8a45;
   --cf-heat-3: #45c264;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%231b1e23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  /* A white stroke painted under the fill leaves a thin rim outside each
-     glyph. Red, orange, yellow and cyan already read on the dark card and get
-     a faint rim; green and gray a medium one; blue and violet (under 2.5:1)
-     a solid one. Black letters also sit on a dim light chip (see the
-     Dark-only rules), so they read as dark-on-light, not hollow outlines. */
-  --cf-handle-stroke: 1px rgb(255 255 255 / 0.2);
-  --cf-handle-stroke-mid: 1px rgb(255 255 255 / 0.45);
-  --cf-handle-stroke-strong: 1.5px #fff;
+  --cf-rainbow: linear-gradient(90deg, #ff5e5e, #ffa940, #ffe047, #52e075, #4dc3ff, #5d78ff, #c78dff, #ff5e5e);
   --cf-star-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='none' stroke='%238a93a0' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
   --cf-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2 2 8' stroke='%23aeb6c1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme: dark;
@@ -93,9 +86,7 @@ html[data-cf-theme="soft"] {
   --cf-heat-2: #5fb36d;
   --cf-heat-3: #2e7d3e;
   --cf-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23f8f5ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --cf-handle-stroke: 0 transparent;
-  --cf-handle-stroke-strong: 0 transparent;
-  --cf-handle-stroke-mid: 0 transparent;
+  --cf-rainbow: linear-gradient(90deg, #d92626, #d96b00, #b8860b, #15803d, #0284c7, #5d78ff, #7c3aed, #d92626);
   --cf-star-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M12.5 3l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' fill='%23f6f2ea' stroke='%23a39780' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
   --cf-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2 2 8' stroke='%23514a40' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme: light;
@@ -159,6 +150,7 @@ html[data-cf-theme] {
     color: inherit;
   }
 
+  a, a:link, a:visited, a:hover, a:active { text-decoration: none !important; }
   a:link { color: var(--cf-link); }
   a:visited { color: var(--cf-visited); }
   a:hover { color: color-mix(in srgb, var(--cf-link) 75%, var(--cf-text)); }
@@ -370,15 +362,23 @@ html[data-cf-theme] {
   .contest-name, .contest-name a { color: var(--cf-title) !important; }
   .standingsStatisticsRow td { background-color: var(--cf-raised); }
 
-  /* ---------- Rated handles: original colors; outline in Dark only ---------- */
+  /* ---------- Rated handles ---------- */
 
-  .rated-user, .user-legendary, .user-4000, .user-red, .user-fire, .user-yellow, .user-violet,
-  .user-orange, .user-blue, .user-cyan, .user-green, .user-gray, .user-black, .user-admin {
-    -webkit-text-stroke: var(--cf-handle-stroke);
-    paint-order: stroke fill;
+  span.legendary-user-first-letter,
+  .user-4000 {
+    background-color: transparent !important;
+    background-image: var(--cf-rainbow) !important;
+    background-size: 240px 100% !important;
+    background-repeat: repeat-x !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: cf-legendary-rainbow 4s linear infinite;
   }
-  .user-green, .user-gray { -webkit-text-stroke: var(--cf-handle-stroke-mid); }
-  .user-blue, .user-violet, .user-legendary::first-letter { -webkit-text-stroke: var(--cf-handle-stroke-strong); }
+  .user-4000 * {
+    background-color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
 
   /* ---------- Forms ---------- */
 
@@ -571,8 +571,6 @@ html[data-cf-theme] {
   .topic .title *, .topic-edit .title { color: var(--cf-title) !important; }
   .topic .title a:hover, .topic .title a:hover * {
     color: var(--cf-title-hover) !important;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .topic .content { border-left-color: var(--cf-border); }
   .topic-userpic { border-color: var(--cf-border); }
@@ -731,6 +729,222 @@ html[data-cf-theme] {
   .datepick-today a { background: var(--cf-selected); }
   .datepick-control a, .datepick-links a { color: var(--cf-text) !important; }
   .datepick-unselectable, .datepick-links label { color: var(--cf-muted); }
+
+  /* ---------- Third-party Codeforces extensions ---------- */
+
+  /* CF-Daily: streak calendar sidebar widget and day details popup. */
+  #cf-calendar {
+    background: var(--cf-surface) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  #calendar-header {
+    background: var(--cf-raised) !important;
+    color: var(--cf-title) !important;
+    border: 1px solid var(--cf-border) !important;
+  }
+  #calendar-header button {
+    background: transparent !important;
+    color: var(--cf-text) !important;
+  }
+  #calendar-header button:hover {
+    background: var(--cf-hover) !important;
+  }
+  #calendar-days {
+    color: var(--cf-muted) !important;
+  }
+  #calendar-grid .day-box:not(.today) {
+    background: var(--cf-raised) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  #calendar-grid .day-box:not(.today):hover {
+    background: var(--cf-hover) !important;
+  }
+  #calendar-grid .empty-slot {
+    background: transparent !important;
+  }
+  #popup {
+    background: var(--cf-raised) !important;
+    color: var(--cf-text) !important;
+    border: 1px solid var(--cf-border) !important;
+  }
+  #popup.hidden { display: none !important; }
+  #popup a { color: var(--cf-link) !important; }
+
+  /* Codeforces Practice Tracker: profile statistics panel and phase cards. */
+  .cf-tracker-panel {
+    background: var(--cf-surface) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  .cf-tracker-phase-card {
+    background: var(--cf-raised) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  .cf-tracker-phase-header,
+  .cf-tracker-problems-title {
+    border-bottom-color: var(--cf-border) !important;
+  }
+  .cf-tracker-phase-title,
+  .cf-tracker-problems-title {
+    color: var(--cf-title) !important;
+  }
+  .cf-tracker-phase-dates,
+  .cf-tracker-stats-grid span,
+  .cf-tracker-empty-phase,
+  .cf-tracker-no-data,
+  .cf-tracker-problems-separator {
+    color: var(--cf-muted) !important;
+  }
+  .cf-tracker-stats-grid strong,
+  .cf-tracker-chart-legend li {
+    color: var(--cf-text) !important;
+  }
+  .cf-tracker-stats-grid a,
+  .cf-tracker-problems-list a,
+  .cf-tracker-problems-line a {
+    color: var(--cf-link) !important;
+  }
+  .cf-tracker-stat-up,
+  .cf-tracker-stat-arrow-up-colored {
+    color: var(--cf-ok) !important;
+  }
+  .cf-tracker-stat-down,
+  .cf-tracker-stat-arrow-down-colored {
+    color: var(--cf-fail) !important;
+  }
+  .cf-tracker-load-more,
+  .cf-tracker-toggle-list {
+    background: var(--cf-raised) !important;
+    color: var(--cf-text) !important;
+    border: 1px solid var(--cf-border) !important;
+  }
+  .cf-tracker-load-more:hover,
+  .cf-tracker-toggle-list:hover {
+    background: var(--cf-hover) !important;
+  }
+  .cf-tracker-load-more-active {
+    background: var(--cf-selected) !important;
+    color: var(--cf-title) !important;
+    border-color: var(--cf-accent) !important;
+  }
+  .cf-tracker-load-more-active:hover {
+    background: var(--cf-hover) !important;
+  }
+
+  /* Codeforces Daily Momentum: profile momentum card and stat tiles. */
+  #cf-momentum-widget {
+    background-color: var(--cf-surface) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  #cf-momentum-widget .title-points,
+  #cf-momentum-widget .stat-card .label,
+  #cf-momentum-widget .state-overlay,
+  #cf-momentum-widget .stat-card .delta span[style*="#bbb" i],
+  #cf-momentum-widget .stat-card .delta span[style*="rgb(187, 187, 187)"],
+  #cf-momentum-widget .stat-card .delta span[style*="#888" i],
+  #cf-momentum-widget .stat-card .delta span[style*="rgb(136, 136, 136)"] {
+    color: var(--cf-muted) !important;
+  }
+  #cf-momentum-widget .stat-card .delta span[style*="#4CAF50" i],
+  #cf-momentum-widget .stat-card .delta span[style*="rgb(76, 175, 80)"] {
+    color: var(--cf-ok) !important;
+  }
+  #cf-momentum-widget .stat-card .delta span[style*="#F44336" i],
+  #cf-momentum-widget .stat-card .delta span[style*="rgb(244, 67, 54)"] {
+    color: var(--cf-fail) !important;
+  }
+  #cf-momentum-widget .stat-card {
+    background-color: var(--cf-raised) !important;
+    border-color: var(--cf-border) !important;
+  }
+  #cf-momentum-widget #cf-year-select,
+  #cf-momentum-widget #cf-graph-select {
+    background-color: var(--cf-input) !important;
+    color: var(--cf-text) !important;
+    border-color: var(--cf-input-border) !important;
+  }
+  #cf-momentum-widget #cf-year-select:hover,
+  #cf-momentum-widget #cf-graph-select:hover {
+    border-color: var(--cf-accent) !important;
+  }
+  #cf-momentum-widget .spinner {
+    border-color: var(--cf-border) !important;
+    border-top-color: var(--cf-accent) !important;
+  }
+  #cf-momentum-widget .error-text {
+    background: var(--cf-wa-bg) !important;
+    color: var(--cf-fail) !important;
+    border-color: var(--cf-border) !important;
+  }
+
+  /* Codeforces Rating-Based Heatmap: keep rating colors, theme only blank cells and chrome. */
+  #cf-heatmap-container {
+    background: var(--cf-surface) !important;
+    border-color: var(--cf-border) !important;
+    color: var(--cf-text) !important;
+  }
+  #cf-heatmap-container h3 {
+    color: var(--cf-title) !important;
+  }
+  #cf-heatmap > div > div {
+    color: var(--cf-muted) !important;
+  }
+  #cf-heatmap-container svg text {
+    fill: var(--cf-muted) !important;
+  }
+  #cf-heatmap-container svg rect[fill="#ebedf0" i] {
+    fill: var(--cf-heat-0) !important;
+  }
+  #heatmap-tooltip {
+    background: var(--cf-raised) !important;
+    color: var(--cf-text) !important;
+    border: 1px solid var(--cf-border) !important;
+  }
+  #heatmap-tooltip a[style*="lightblue" i] {
+    color: var(--cf-link) !important;
+  }
+  #heatmap-tooltip a[style*="#A9A9A9" i],
+  #heatmap-tooltip a[style*="rgb(169, 169, 169)"] {
+    color: var(--cf-muted) !important;
+  }
+
+  /* CF Analytics: headings, legend text/swatch borders, and unsolved count. */
+  .roundbox:has(#problemRatingChart) h4,
+  .roundbox:has(#tagChart) h4,
+  .roundbox:has(#unsolved_list) h4 {
+    color: var(--cf-title);
+  }
+  #legends, #legend_unordered_list li {
+    color: var(--cf-text);
+  }
+  #legend_unordered_list svg rect {
+    stroke: var(--cf-border) !important;
+  }
+  #unsolved_count {
+    color: var(--cf-muted);
+  }
+
+  /* Carrot & standings extensions: N/A labels and rank-up cell tints. */
+  .standings td span[style*="lightgrey" i],
+  [style*="color: lightgrey" i],
+  [style*="color:lightgrey" i] {
+    color: var(--cf-muted) !important;
+  }
+  .standings td[style*="rgb(235, 248, 235)"],
+  .standings td[style*="rgb(242, 255, 242)"],
+  .standings td[style*="#ebf8eb" i],
+  .standings td[style*="#f2fff2" i] {
+    background-color: var(--cf-ok-bg) !important;
+  }
+  .standings td[style*="rgb(209, 238, 242)"],
+  .standings td[style*="#d1eef2" i] {
+    background-image: linear-gradient(var(--cf-selected), var(--cf-selected)) !important;
+    background-color: var(--cf-selected) !important;
+  }
 }
 
 /* Syntax colors per palette, tuned for each code background. */
@@ -755,18 +969,22 @@ html[data-cf-theme="soft"] {
   --cf-syn-pun: #4d4419;
 }
 
+@keyframes cf-legendary-rainbow {
+  0% { background-position: 0 50%; }
+  100% { background-position: 240px 50%; }
+}
+
 /* ---------- Rules that only one palette needs ---------- */
 
 html[data-cf-theme="dark"] {
-  /* Black handles and legendary first letters keep their black on a dim chip. */
-  .user-black, .user-admin, .user-4000, .legendary-user-first-letter {
-    background-color: #aab2be;
+  /* Black handles keep their black on a dim chip. */
+  .user-black, .user-admin {
+    background-color: #809CCA;
     border-radius: 3px;
     padding: 0 2px;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .legendary-user-first-letter { padding: 0 1px; margin-right: 1px; }
 
   /* Codeforces' own dark logo from the lite mirrors, bundled with the extension. */
   #header img[src*="codeforces-logo"], header .logo-link img.logo { content: var(--cf-logo-dark, normal); }
@@ -795,6 +1013,29 @@ html[data-cf-theme="dark"] {
 
   /* The sort arrows are near-black glyphs: lift them to a light gray. */
   img[src*="/tablesorter-bg"] { filter: brightness(4.5) saturate(0.4); }
+
+  /* CF-Daily today cell keeps its orange fill; dark text ensures contrast. */
+  #calendar-grid .day-box.today { color: var(--cf-bg) !important; }
+
+  /* Expert handles and Daily Momentum's Expert tier use a lighter blue on dark surfaces. */
+  .user-blue,
+  #cf-momentum-widget .title-rank[style*="rgb(0, 0, 255)"],
+  #cf-momentum-widget .title-rank[style*="#0000ff" i],
+  #cf-momentum-widget .stat-card .value[style*="rgb(0, 0, 255)"],
+  #cf-momentum-widget .stat-card .value[style*="#0000ff" i] {
+    color: #5d78ff !important;
+  }
+
+  /* Keep Chart.js graphs on the dark card background; gently calm bright doughnut slices. */
+  #tagChart { filter: var(--cf-image-dim); }
+
+  /* Carrot rank-change cells: keep dark neutral backing. */
+  .standings td[style*="rgb(235, 248, 235)"],
+  .standings td[style*="rgb(242, 255, 242)"],
+  .standings td[style*="#ebf8eb" i],
+  .standings td[style*="#f2fff2" i] {
+    background-color: var(--cf-raised) !important;
+  }
 }
 
 html[data-cf-theme="soft"] {
@@ -806,4 +1047,16 @@ html[data-cf-theme="soft"] {
   img[src*="/icons/star_gray"] { filter: brightness(0.84) saturate(0.3); }
   /* The bell is drawn at 50% opacity; on paper that is too faint. */
   .header-bell__img { opacity: 0.8; }
+
+  /* CF-Daily today cell keeps its orange fill; dark text ensures contrast. */
+  #calendar-grid .day-box.today { color: var(--cf-text) !important; }
+
+  /* Daily Momentum newbie-gray KPI value (#a0a0a0) reads cleanly on warm paper. */
+  #cf-momentum-widget .stat-card .value[style*="#a0a0a0" i],
+  #cf-momentum-widget .stat-card .value[style*="rgb(160, 160, 160)"] {
+    color: var(--cf-muted) !important;
+  }
+
+  /* CF Analytics doughnut: blend white slice separators into the warm paper card. */
+  #tagChart { mix-blend-mode: multiply; }
 }
