@@ -69,21 +69,3 @@ The script uses `/usr/bin/chromium` by default. Set `CHROMIUM_PATH` to use anoth
 node scripts/audit.mjs            # all pages
 node scripts/audit.mjs home blog  # only those page ids
 ```
-
-## Score a review
-
-Split the scored screenshots into review shards. Each shard keeps a page's Dark and Soft light shots together:
-
-```sh
-node scripts/shards.mjs screenshots/iter-01 4
-```
-
-The script writes `shards.json`. [`scripts/REVIEW.md`](scripts/REVIEW.md) is the reviewer brief: criteria, score anchors, and the JSON output format.
-
-Reviewers write one JSON file per reviewer and shard into `screenshots/iter-NN/reviews/`. Then run:
-
-```sh
-node scripts/score.mjs screenshots/iter-01
-```
-
-The script writes `scores.md` and prints `PASS`, `FAIL`, or `INCONCLUSIVE`. A pass needs an average of 9 or more on every criterion and no Readability score below 7 on any screenshot.
